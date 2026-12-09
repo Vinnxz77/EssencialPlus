@@ -5,6 +5,6 @@ export class Repositorio {
  constructor(private db:ReturnType<typeof cliente>){}
  async catalogo(){const {data,error}=await this.db.from('catalogo_publico').select('*').order('nome');if(error)throw error;return data;}
  async listar(){const {data,error}=await this.db.from('produtos').select('*').order('nome');if(error)throw error;return data;}
- async salvar(p:Produto,id?:number){const q=id?this.db.from('produtos').update({...p,ativo:true}).eq('id',id):this.db.from('produtos').insert({...p,ativo:true});const {data,error}=await q.select().maybeSingle();if(error)throw error;return data;}
+ async salvar(p:Produto,id?:number){const q=id?this.db.from('produtos').update({nome:p.nome,origem:p.origem,marca:p.marca,descricao:p.descricao,imagem:p.imagem,volume:p.volume,preco:p.preco,ativo:true}).eq('id',id):this.db.from('produtos').insert({...p,ativo:true});const {data,error}=await q.select().maybeSingle();if(error)throw error;return data;}
  async desativar(id:number){const {data,error}=await this.db.from('produtos').update({ativo:false}).eq('id',id).select('id').maybeSingle();if(error)throw error;return data;}
 }

@@ -27,7 +27,7 @@ function render() {
     const c=el('article','','card'); const placeholder=el('div','✧','placeholder'); placeholder.setAttribute('aria-label','Foto não disponível');
     if(p.imagem&&/^https:\/\//i.test(p.imagem)){const i=document.createElement('img');i.src=p.imagem;i.alt=p.nome;i.loading='lazy';i.onerror=()=>i.replaceWith(placeholder);c.append(i);}else c.append(placeholder);
     const info=el('div','','card-info');
-    info.append(el('small',p.marca),el('h3',p.nome),el('p',p.volume||''),el('p',Number(p.preco).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),'price'),el('p',p.disponivel?'Disponível na loja':'Indisponível',p.disponivel?'available':'unavailable'),el('p',p.descricao||'','description'));
+    info.append(el('small',p.marca),el('h3',p.nome),el('p',/^\d+$/.test(p.volume||'')?p.volume+' ml':p.volume||''),el('p',Number(p.preco).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),'price'),el('p',p.disponivel?'Disponível na loja':'Indisponível',p.disponivel?'available':'unavailable'),el('p',p.descricao||'','description'));
     c.append(info);return c;
   }));
   if(!lista.length)$('cards').append(el('p','Nenhum perfume encontrado nesta seleção.','empty'));

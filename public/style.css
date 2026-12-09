@@ -28,3 +28,5 @@
 @media(max-width:950px){.catalogo .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.catalogo main{padding:22px 14px}.catalogo .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalogo .card-info{padding:12px}.catalogo .brand-tabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px}.catalogo .brand-tabs button{flex:none}}
 @media(max-width:300px){.catalogo .cards{grid-template-columns:1fr}}
+
+#navgestao{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}#resumo{padding:1rem;border:1px solid #c6a66b;border-radius:8px;background:#fffaf0} [hidden]{display:none!important} #outros .linha,#lista .linha{flex-wrap:wrap;gap:.5rem} #outros input[type=checkbox]{width:auto} #outros h3{margin-top:1.5rem}
