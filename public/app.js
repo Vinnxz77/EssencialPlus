@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const categorias = ['Nacionais', 'Árabes', 'Importados'];
+let categorias = [];
 const marcasBase = {
   Nacionais: ['O Boticário','Natura','Hinode','In the Box','Eudora','Granado'],
   'Árabes': ['Lattafa','Maison Alhambra','Armaf','Afnan','Al Haramain'],
@@ -11,7 +11,7 @@ function el(tag,text='',cls='') { const n=document.createElement(tag); n.textCon
 function botao(text, ativo, acao) { const b=el('button',text,ativo?'active':''); b.type='button'; b.setAttribute('aria-pressed',String(ativo)); b.onclick=acao; return b; }
 function marcas() {
   const mapa=new Map();
-  for(const m of [...marcasBase[origem], ...produtos.filter(p=>p.origem===origem).map(p=>p.marca)]) {
+  for(const m of [...produtos.filter(p=>p.origem===origem).map(p=>p.marca)]) {
     const chave=normalizar(m); if(chave&&!mapa.has(chave))mapa.set(chave,m.trim());
   }
   return [...mapa.entries()];
@@ -34,4 +34,4 @@ function render() {
 }
 $('busca').oninput=render;
 render();
-fetch('/api/catalogo').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{if(!Array.isArray(p))throw Error();produtos=p;carregado=true;render()}).catch(()=>{falhou=true;render()});
+fetch('/api/catalogo').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{if(!Array.isArray(p))throw Error();produtos=p;categorias=[...new Set(p.map(x=>x.origem))].sort((a,b)=>{const ordem=['Nacionais','Árabes','Importados'];return (ordem.includes(a)?ordem.indexOf(a):3)-(ordem.includes(b)?ordem.indexOf(b):3)||a.localeCompare(b)});origem=categorias[0];carregado=true;render()}).catch(()=>{falhou=true;render()});
