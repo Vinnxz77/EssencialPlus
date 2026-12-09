@@ -1,0 +1,3 @@
+import type {VercelRequest,VercelResponse} from '@vercel/node';
+import {cliente} from '../src/Repositorio.js';
+export default async function handler(req:VercelRequest,res:VercelResponse){res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).end();try{const {email,password}=req.body??{};if(typeof email!=='string'||typeof password!=='string')return res.status(400).end();const {data,error}=await cliente().auth.signInWithPassword({email,password});if(error||data.user?.app_metadata?.role!=='admin'||!data.session)return res.status(401).json({erro:'Credenciais inválidas ou acesso não autorizado'});return res.json({token:data.session.access_token});}catch{return res.status(500).json({erro:'Falha no login'})}}

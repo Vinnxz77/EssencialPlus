@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;background:#f5efe5;color:#29241e;font:16px system-ui,sans-serif}header{background:#171717;color:#d4b77b;padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}a{color:inherit;text-decoration:none}.logo{font: bold 26px Georgia;letter-spacing:3px}.logo span{color:#fff}main{max-width:1200px;margin:auto;padding:24px}.hero{padding:60px 7%;background:#24211e;color:#f7efe0;border-radius:18px;margin-bottom:32px}.hero small{letter-spacing:3px;color:#d4b77b}h1{font:clamp(40px,7vw,78px) Georgia;margin:20px 0}h1 em{color:#d4b77b}h2{font:32px Georgia}.tabs,.filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #cbbda9;border-radius:8px;background:white;color:#29241e}button{cursor:pointer}button.active,button.primary{background:#25211d;color:#f0d39b;border-color:#25211d}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}.card{background:white;border-radius:14px;overflow:hidden;padding:18px;box-shadow:0 5px 24px #3020100b}.card img,.placeholder{width:100%;height:210px;object-fit:contain;background:#f8f4ed;border-radius:8px}.placeholder{display:grid;place-items:center;color:#a88c58;font:48px Georgia}.card small{color:#826637}.card h3{font:25px Georgia;margin:8px 0}.price{font-weight:bold;color:#826637}footer{padding:32px;text-align:center;color:#776b5b}form{display:grid;gap:12px;max-width:700px}label{display:grid;gap:4px}#lista{display:grid;gap:10px;margin-top:20px}.linha{background:white;padding:15px;border-radius:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.linha span{flex:1}
+
+/* Catálogo público — identidade visual e grade responsiva */
+.catalogo{background:#f3eee4;color:#24211c}
+.catalogo .catalog-header{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:52px 16px 30px;background:#171717;color:#b49a60}
+.catalogo .catalog-header .logo{font:bold clamp(32px,6vw,56px) system-ui,sans-serif;letter-spacing:1px}
+.catalogo .catalog-header p{margin:0;font-size:clamp(11px,2vw,18px);letter-spacing:.04em}
+.catalogo .equipe{position:absolute;right:18px;top:12px;font-size:12px;color:#e3d3b4}
+.catalogo main{max-width:1200px;padding:28px 24px}
+.catalogo h1{font:700 clamp(26px,4vw,42px)/1.2 system-ui,sans-serif;margin:0 0 24px}
+.catalogo .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:680px;margin:0 0 18px}
+.catalogo .tabs button{border:0;background:transparent;color:#665e53;font-weight:700;padding:12px 4px;border-radius:28px;font-size:clamp(13px,2vw,19px)}
+.catalogo .tabs button.active{background:#e5dfd5;color:#24211c}
+.catalogo .brand-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.catalogo .brand-tabs button{border-radius:24px;padding:8px 14px;font-size:14px;background:#e9e1d3;border:1px solid transparent}
+.catalogo .brand-tabs button.active{background:#25211d;color:#fff}
+.catalogo button:focus-visible,.catalogo input:focus-visible,.catalogo a:focus-visible{outline:3px solid #9a7738;outline-offset:3px}
+.catalogo .filters{margin:12px 0}.catalogo .filters input{width:min(100%,420px);border-radius:24px;background:#faf7f1}
+.catalogo #status{color:#665e53;margin:18px 0}
+.catalogo .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.catalogo .card{padding:0;border:1px solid #e7e1d8;border-radius:18px;box-shadow:none;min-width:0}
+.catalogo .card img,.catalogo .placeholder{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:17px;border-bottom:1px solid #eee9e2}
+.catalogo .placeholder{display:grid;place-items:center;background:#faf8f4}
+.catalogo .card-info{padding:16px;overflow-wrap:anywhere}
+.catalogo .card small{color:#876a35;font-size:14px}
+.catalogo .card h3{font:700 clamp(16px,2vw,22px)/1.2 system-ui,sans-serif;margin:8px 0}
+.catalogo .card p{margin:8px 0;font-size:14px}.catalogo .card .price{color:#24211c;font-size:17px}.catalogo .available{color:#386747}.catalogo .unavailable{color:#865249}.catalogo .description{color:#665e53}.catalogo .empty{grid-column:1/-1;color:#665e53}
+@media(max-width:950px){.catalogo .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.catalogo main{padding:22px 14px}.catalogo .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalogo .card-info{padding:12px}.catalogo .brand-tabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px}.catalogo .brand-tabs button{flex:none}}
+@media(max-width:300px){.catalogo .cards{grid-template-columns:1fr}}
